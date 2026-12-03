@@ -1,6 +1,6 @@
-<H3>Name</H3>
-<H3>Register no.</H3>
-<H3>Date</H3>
+<H3>Name: M AADHAVAN NAGARAJAN</H3>
+<H3>Register no: 212225040001</H3>
+<H3>Date: 03-12-2026</H3>
 <H3>Experiment No. 2 </H3>
 ## Implementation of Perceptron for Binary Classification
 # AIM:
@@ -49,11 +49,120 @@ STEP 9:For ‘N ‘ iterations ,do the following:<BR>
 STEP 10:Plot the error for each iteration <BR>
 STEP 11:Print the accuracy<BR>
 # PROGRAM:
-    ''' Insert your code here '''
+```
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+import pandas as pd
+import csv
+import numpy as np
+
+columns = [
+    'id', 'diagnosis',
+    'radius_mean', 'texture_mean', 'perimeter_mean', 'area_mean',
+    'smoothness_mean', 'compactness_mean', 'concavity_mean',
+    'concave_points_mean', 'symmetry_mean', 'fractal_dimension_mean',
+    'radius_se', 'texture_se', 'perimeter_se', 'area_se',
+    'smoothness_se', 'compactness_se', 'concavity_se',
+    'concave_points_se', 'symmetry_se', 'fractal_dimension_se',
+    'radius_worst', 'texture_worst', 'perimeter_worst', 'area_worst',
+    'smoothness_worst', 'compactness_worst', 'concavity_worst',
+    'concave_points_worst', 'symmetry_worst', 'fractal_dimension_worst'
+]
+
+d = pd.read_csv('wdbc.data', header=None, names=columns)
+print("Breast Cancer Dataset Content:")
+print()
+print(d.head())
+print()
+print("To check whether there is any null value:")
+print(d.isnull().values.any())
+print()
+X=d.drop(['id','diagnosis'],axis=1)
+y=d['diagnosis']
+print("After Dropping off unwanted content from the Dataset:")
+print()
+print(X.head())
+print()
+print(y.head())
+
+xtrain,xtest,ytrain,ytest=train_test_split(X,y,test_size=0.25)
+
+scaler=StandardScaler()
+
+xtrainscaler=scaler.fit_transform(xtrain)
+xtestscaler=scaler.transform(xtest)
+ytrain = ytrain.map({'M': 1, 'B': -1}).values
+ytest = ytest.map({'M': 1, 'B': -1}).values
+xtrainscaled_data = pd.DataFrame(xtrainscaler, columns=xtrain.columns)
+
+print()
+print("After Normalising and spliting of data from the Dataset:")
+print()
+print(xtrainscaled_data.head())
+
+
+class Perceptron:
+    def __init__(self,learning_rate=0.1):
+        self.learning_rate =learning_rate
+        self._b=0
+        self._w=None
+        self.misclassified_samples=[]
+        
+    def fit(self, x, y, n_iter):
+        self._w = np.zeros(x.shape[1])
+        
+        for _ in range(n_iter):
+            errors=0
+            for xi,yi in zip(x,y):
+                update=self.learning_rate*(yi-self.predict(xi))
+                self._b+=update
+                self._w+=update*xi
+                errors+=int(update!=0.0)
+            self.misclassified_samples.append(errors)
+            
+    def f(self, x):
+        return np.dot(x, self._w) + self._b
+
+    def predict(self, x):
+        return np.where(self.f(x) >= 0, 1, -1)
+
+model = Perceptron(learning_rate=0.01)
+
+model.fit(xtrainscaler, ytrain, n_iter=100)
+
+print("Model Training Completed!")
+print("Weights:", model._w)
+print("Bias:", model._b)
+
+ypred = model.predict(xtestscaler)
+
+accuracy = np.mean(ypred == ytest) * 100
+
+print("Predicted Values:", ypred)
+print("Actual Values:", ytest)
+print("Accuracy:", accuracy, "%")
+
+import matplotlib.pyplot as plt
+
+plt.plot(range(1, 101), model.misclassified_samples)
+plt.xlabel("Iterations")
+plt.ylabel("Number of Misclassified Samples")
+plt.title("Perceptron Training Errors")
+plt.show()
+```
 
 # OUTPUT:
 
-    ''' Show your result '''
+    <img width="1266" height="400" alt="image" src="https://github.com/user-attachments/assets/70dc1ef1-8ec7-4776-92c8-5f40bb942450" />
+    <img width="1252" height="405" alt="image" src="https://github.com/user-attachments/assets/4ebe22a6-8bfc-4686-9ad4-689c493b06f4" />
+    <img width="1241" height="392" alt="image" src="https://github.com/user-attachments/assets/1a8a5911-a300-443b-94a6-cf097e51283f" />
+    <img width="1281" height="402" alt="image" src="https://github.com/user-attachments/assets/1c73ed30-c675-4af8-81ef-cce7afe6e468" />
+    <img width="1251" height="402" alt="image" src="https://github.com/user-attachments/assets/10ca01d4-c3e3-4b49-bf69-3b57ced9eff2" />
+    <img width="1248" height="405" alt="image" src="https://github.com/user-attachments/assets/5388ff67-03d3-4c0c-9f07-ee96b6707fe6" />
+    <img width="1115" height="346" alt="image" src="https://github.com/user-attachments/assets/b4b2a092-d319-497b-9090-a6f3f0e08a25" />
+    <img width="1255" height="286" alt="image" src="https://github.com/user-attachments/assets/4d5830c2-1783-4a08-a3f4-f2abf433e00a" />
+
 
 # RESULT:
  Thus, a single layer perceptron model is implemented using python to classify Iris data set.
