@@ -154,14 +154,14 @@ plt.show()
 
 # OUTPUT:
 
-    <img width="1266" height="400" alt="image" src="https://github.com/user-attachments/assets/70dc1ef1-8ec7-4776-92c8-5f40bb942450" />
-    <img width="1252" height="405" alt="image" src="https://github.com/user-attachments/assets/4ebe22a6-8bfc-4686-9ad4-689c493b06f4" />
-    <img width="1241" height="392" alt="image" src="https://github.com/user-attachments/assets/1a8a5911-a300-443b-94a6-cf097e51283f" />
-    <img width="1281" height="402" alt="image" src="https://github.com/user-attachments/assets/1c73ed30-c675-4af8-81ef-cce7afe6e468" />
-    <img width="1251" height="402" alt="image" src="https://github.com/user-attachments/assets/10ca01d4-c3e3-4b49-bf69-3b57ced9eff2" />
-    <img width="1248" height="405" alt="image" src="https://github.com/user-attachments/assets/5388ff67-03d3-4c0c-9f07-ee96b6707fe6" />
-    <img width="1115" height="346" alt="image" src="https://github.com/user-attachments/assets/b4b2a092-d319-497b-9090-a6f3f0e08a25" />
-    <img width="1255" height="286" alt="image" src="https://github.com/user-attachments/assets/4d5830c2-1783-4a08-a3f4-f2abf433e00a" />
+   <img width="1266" height="400" alt="image" src="https://github.com/user-attachments/assets/70dc1ef1-8ec7-4776-92c8-5f40bb942450" />
+   <img width="1252" height="405" alt="image" src="https://github.com/user-attachments/assets/4ebe22a6-8bfc-4686-9ad4-689c493b06f4" />
+   <img width="1241" height="392" alt="image" src="https://github.com/user-attachments/assets/1a8a5911-a300-443b-94a6-cf097e51283f" />
+   <img width="1281" height="402" alt="image" src="https://github.com/user-attachments/assets/1c73ed30-c675-4af8-81ef-cce7afe6e468" />
+   <img width="1251" height="402" alt="image" src="https://github.com/user-attachments/assets/10ca01d4-c3e3-4b49-bf69-3b57ced9eff2" />
+   <img width="1248" height="405" alt="image" src="https://github.com/user-attachments/assets/5388ff67-03d3-4c0c-9f07-ee96b6707fe6" />
+   <img width="1115" height="346" alt="image" src="https://github.com/user-attachments/assets/b4b2a092-d319-497b-9090-a6f3f0e08a25" />
+   <img width="1255" height="286" alt="image" src="https://github.com/user-attachments/assets/4d5830c2-1783-4a08-a3f4-f2abf433e00a" />
 
 
 # RESULT:
